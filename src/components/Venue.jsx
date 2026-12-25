@@ -98,7 +98,7 @@ const Venue = () => {
                   </p>
 
                   {/* CHECK-IN / CHECK-OUT */}
-<div className="mx-auto mt-7 grid max-w-sm grid-cols-2 gap-3">
+{/* <div className="mx-auto mt-7 grid max-w-sm grid-cols-2 gap-3">
   <div className="border border-[#D8B66A]/30 bg-[#D8B66A]/[0.06] px-4 py-5">
     <p className="mb-2 font-body text-[9px] font-semibold uppercase tracking-[0.25em] text-[#D8B66A]">
       Check-in
@@ -122,7 +122,7 @@ const Venue = () => {
       10:00 AM
     </p>
   </div>
-</div>
+</div> */}
 
                   <Link
                     href="https://maps.app.goo.gl/mgXPEsYJ3iFfDKYn7"
