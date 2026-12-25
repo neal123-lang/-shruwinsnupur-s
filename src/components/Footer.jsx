@@ -59,7 +59,7 @@ const Footer = () => {
 
             {/* Family Name */}
             <p className="text-2xl font-berkshire tracking-wide text-[#D8B66A] md:text-7xl">
-              Parekh&apos;s
+              Shah&apos;s 
             </p>
 
             {/* Bottom Ornament */}

@@ -91,7 +91,7 @@ const page = () => {
         <div className="my-8 md:my-10">
 
           <h2 className="font-berkshire font-normal italic text-2xl leading-tight text-[#64172D] md:text-7xl lg:text-8xl">
-            Nupur Parekh
+             Shruvin Shah
           </h2>
 
           <div className="my-3 flex items-center justify-center gap-4">
@@ -103,7 +103,7 @@ const page = () => {
           </div>
 
           <h2 className="font-berkshire font-normal italic text-2xl leading-tight text-[#64172D] md:text-7xl lg:text-8xl">
-            Shruvin Shah
+            Nupur Parekh
           </h2>
 
         </div>

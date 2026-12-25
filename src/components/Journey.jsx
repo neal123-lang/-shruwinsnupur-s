@@ -216,7 +216,7 @@ const Journey = () => {
                 </p> */}
 
                 <h3 className="mt-3 font-calligraphy text-4xl text-white md:text-7xl">
-                  Nupur & Shruvin
+                  Shruvin & Nupur
                 </h3>
               </div>
 
