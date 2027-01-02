@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  Heart,
-  PartyPopper,
-  Music2,
-  Flower2,
-  Gem,
-  Sparkles,
-  Crown,
-} from "lucide-react";
+import { Heart, PartyPopper, Sparkles } from "lucide-react";
 
 const events = [
   {
@@ -22,8 +14,8 @@ const events = [
       "An evening of music, dance and vibrant Mehendi festivities as we come together to celebrate love, laughter and the joy of upcoming wedding celebrations.",
     time: "06:00 PM onwards",
     venue: "Agrasen Foundation",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Agrasen+Foundation",
-    icon: Music2,
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=Agrasen+Foundation",
     video: "/video/sangeet.mp4",
   },
   {
@@ -32,13 +24,16 @@ const events = [
     month: "FEBRUARY",
     year: "2027",
     title: "Haldi, Hasi & Hungama",
-    subtitle: "The Haldi Ceremony",
+    subtitle: "The Haldi & Mameru Ceremony",
     description:
       "A joyful gathering of loved ones, filled with the warmth of Haldi, heartfelt blessings and beautiful moments as we prepare to celebrate the wedding.",
     time: "09:00 AM onwards",
+    schedule: [
+      { label: "Haldi", time: "09:00 AM" },
+      { label: "Mameru", time: "11:15 AM" },
+    ],
     venue: "Kautilya Royal",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Kautilya+Royal",
-    icon: Flower2,
     video: "/video/haldi.mp4",
   },
   {
@@ -52,12 +47,21 @@ const events = [
       "A grand celebration of two families coming together, filled with music, traditions, heartfelt blessings and the beautiful moment of exchanging garlands.",
     time: "05:00 PM onwards",
     schedule: [
-      { label: "Jaan Welcome", time: "05:00 PM" },
-      { label: "Hasta Melaap", time: "06:30 PM" },
+      {
+        label: "Jaan Prasthan",
+        time: "02:30 PM",
+        venue: "Kautilya Royal",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Kautilya+Royal",
+      },
+      {
+        label: "Hasta Melaap",
+        time: "06:30 PM",
+         venue: "Agrasen Foundation",
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=Agrasen+Foundation",
+      },
     ],
-    venue: "Agrasen Foundation",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Agrasen+Foundation",
-    icon: Gem,
+   
     video: "/video/wedding.mp4",
   },
 ];
@@ -65,7 +69,7 @@ const events = [
 const Events = () => {
   return (
     <section className="relative isolate overflow-hidden bg-[#4B1022] px-5 py-20 md:px-8 md:py-28">
-      {/* Background decoration */}
+      {/* Background Decoration */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(197,161,92,0.15),_transparent_60%)]" />
 
@@ -79,21 +83,11 @@ const Events = () => {
       </div>
 
       <div className="relative mx-auto max-w-6xl">
-        {/* Section heading */}
+        {/* Section Heading */}
         <div className="mb-14 text-center md:mb-20">
-          {/* <div className="mb-6 flex items-center justify-center gap-3">
-            <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#C5A15C]" />
-            <Sparkles size={17} className="text-[#D8B66A]" />
-            <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#C5A15C]" />
-          </div> */}
-
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-[#C5A15C]/40 bg-[#C5A15C]/10">
             <PartyPopper size={25} className="text-[#D8B66A]" />
           </div>
-
-          {/* <p className="mb-3 font-body text-[10px] font-semibold uppercase tracking-[0.4em] text-[#D8B66A]">
-            Moments to Cherish
-          </p> */}
 
           <h2 className="font-calligraphy text-5xl text-[#FFF8ED] md:text-7xl lg:text-8xl">
             Our Celebrations
@@ -104,116 +98,72 @@ const Events = () => {
             <Heart size={14} fill="currentColor" className="text-[#D8B66A]" />
             <div className="h-px w-16 bg-[#C5A15C]/50" />
           </div>
-
-          {/* <p className="mx-auto max-w-2xl font-body text-sm leading-7 text-[#E8D5A3]/80 md:text-base">
-            Four beautiful celebrations, countless precious memories,
-            and one journey towards forever. We would be delighted
-            to have you share these special moments with us.
-          </p> */}
         </div>
 
-        {/* Events grid */}
+        {/* Events Grid */}
         <div className="grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8">
-          {events.map((event) => {
-            const EventIcon = event.icon;
+          {events.map((event) => (
+            <article
+              key={event.number}
+              className="group relative overflow-hidden rounded-xl border border-[#C5A15C]/40 bg-[#FFF8ED] p-2 shadow-[0_20px_55px_rgba(0,0,0,0.18)] transition-all duration-500 hover:-translate-y-2 hover:border-[#D8B66A]/80 hover:shadow-[0_25px_65px_rgba(0,0,0,0.3)]"
+            >
+              {/* Inner Border */}
+              <div className="relative h-full overflow-hidden rounded-lg border border-[#C5A15C]/30">
+                {/* Top Gold Detail */}
+                <div className="h-1 bg-gradient-to-r from-[#64172D] via-[#D8B66A] to-[#64172D]" />
 
-            return (
-              <article
-                key={event.number}
-                className="group relative overflow-hidden rounded-xl border border-[#C5A15C]/40 bg-[#FFF8ED] p-2 shadow-[0_20px_55px_rgba(0,0,0,0.18)] transition-all duration-500 hover:-translate-y-2 hover:border-[#D8B66A]/80 hover:shadow-[0_25px_65px_rgba(0,0,0,0.3)]"
-              >
-                {/* Inner border */}
-                <div className="relative h-full overflow-hidden rounded-lg border border-[#C5A15C]/30">
-                  {/* Top gold detail */}
-                  <div className="h-1 bg-gradient-to-r from-[#64172D] via-[#D8B66A] to-[#64172D]" />
-
-                  <div className="px-5 pb-6 pt-8 md:px-8 md:pb-8 md:pt-9">
-                    {/* Event number and icon */}
-                    {/* <div className="mb-6 flex items-center justify-between">
-
-                      <span className="font-heading text-xs tracking-[0.3em] text-[#A47D38]">
-                        CELEBRATION {event.number}
+                <div className="px-5 pb-6 pt-8 md:px-8 md:pb-8 md:pt-9">
+                  {/* Event Date */}
+                  <div className="mb-6 flex items-center gap-5">
+                    <div className="flex h-[94px] w-[82px] shrink-0 flex-col items-center justify-center border border-[#C5A15C]/60 bg-gradient-to-b from-[#FFF8ED] to-[#F3E8D4] shadow-[0_5px_18px_rgba(100,23,45,0.06)]">
+                      <span className="font-heading text-4xl font-semibold leading-none text-[#64172D]">
+                        {event.date}
                       </span>
 
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A15C]/50 bg-[#C5A15C]/10 transition-all duration-500 group-hover:rotate-12 group-hover:bg-[#64172D]">
-                        <EventIcon
-                          size={20}
-                          className="text-[#8E263E] transition-colors duration-500 group-hover:text-[#D8B66A]"
-                        />
-                      </div>
-                    </div> */}
+                      <span className="mt-2 font-body text-[9px] font-bold tracking-[0.2em] text-[#A47D38]">
+                        {event.month}
+                      </span>
 
-                    {/* Date */}
-                    <div className="mb-6 flex items-center gap-5">
-                      <div className="flex h-[94px] w-[82px] shrink-0 flex-col items-center justify-center border border-[#C5A15C]/60 bg-gradient-to-b from-[#FFF8ED] to-[#F3E8D4] shadow-[0_5px_18px_rgba(100,23,45,0.06)]">
-                        <span className="font-heading text-4xl font-semibold leading-none text-[#64172D]">
-                          {event.date}
-                        </span>
-                        <span className="mt-2 font-body text-[9px] font-bold tracking-[0.2em] text-[#A47D38]">
-                          {event.month}
-                        </span>
-                        <span className="mt-1 font-body text-[9px] tracking-widest text-[#806020]">
-                          {event.year}
-                        </span>
-                      </div>
-
-                      <div className="min-w-0">
-                        <p className="mb-2 font-body text-[13px] font-semibold uppercase tracking-[0.25em] text-[#A47D38]">
-                          {event.subtitle}
-                        </p>
-
-                        <h3 className="font-heading text-[16px] font-semibold leading-tight text-[#64172D] md:text-3xl">
-                          {event.title}
-                        </h3>
-                      </div>
+                      <span className="mt-1 font-body text-[9px] tracking-widest text-[#806020]">
+                        {event.year}
+                      </span>
                     </div>
 
-                    {/* Decorative divider */}
-                    <div className="mb-5 flex items-center gap-3">
-                      <div className="h-px flex-1 bg-[#C5A15C]/35" />
-                      <Heart
-                        size={11}
-                        fill="currentColor"
-                        className="shrink-0 text-[#8E263E]"
-                      />
-                      <div className="h-px flex-1 bg-[#C5A15C]/35" />
+                    <div className="min-w-0">
+                      <p className="mb-2 font-body text-[13px] font-semibold uppercase tracking-[0.25em] text-[#A47D38]">
+                        {event.subtitle}
+                      </p>
+
+                      <h3 className="font-heading text-[16px] font-semibold leading-tight text-[#64172D] md:text-3xl">
+                        {event.title}
+                      </h3>
                     </div>
+                  </div>
 
-                    {/* Description */}
-                    {/* <p className="min-h-[88px] font-body text-sm leading-7 text-[#6F5C53]">
-                      {event.description}
-                    </p> */}
+                  {/* Decorative Divider */}
+                  <div className="mb-5 flex items-center gap-3">
+                    <div className="h-px flex-1 bg-[#C5A15C]/35" />
 
-                    {/* Location and Ceremony Schedule */}
-                    <div className="mt-3 py-3 text-center">
-                      <div className="flex items-center justify-center gap-2 text-center">
-                        <Sparkles
-                          size={12}
-                          className="shrink-0 text-[#A47D38]"
-                        />
-                        <span className="font-body mb-2 text-[14px] tracking-wide text-[#75645D]">
-                          {event.venue}
-                        </span>
-                      </div>
-                      {event.mapUrl && (
-                        <a
-                          href={event.mapUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex my-2 justify-center items-center gap-1.5 font-body text-[9px] font-semibold uppercase tracking-[0.15em] text-[#A47D38] underline decoration-[#C5A15C]/50 underline-offset-4 transition-colors duration-300 hover:text-[#64172D]"
-                        >
-                          View Location on Google Maps
-                          <span>↗</span>
-                        </a>
-                      )}
+                    <Heart
+                      size={11}
+                      fill="currentColor"
+                      className="shrink-0 text-[#8E263E]"
+                    />
 
-                      {event.schedule ? (
-                        <div className="mt-5 space-y-3">
-                          {event.schedule.map((item, index) => (
-                            <div
-                              key={index}
-                              className="flex items-center justify-between gap-4 border-b border-[#C5A15C]/25 px-3 pb-3"
-                            >
+                    <div className="h-px flex-1 bg-[#C5A15C]/35" />
+                  </div>
+
+                  {/* Ceremony Schedule & Location */}
+                  <div className="mt-3 py-3 text-center">
+                    {event.schedule ? (
+                      <div className="mt-2 mb-3 space-y-3">
+                        {event.schedule.map((item, index) => (
+                          <div
+                            key={index}
+                            className="border-b border-[#C5A15C]/25 px-3 pb-3"
+                          >
+                            {/* Ceremony Name & Time */}
+                            <div className="flex items-center justify-between gap-4">
                               <span className="font-body text-[10px] font-semibold uppercase tracking-wider text-[#75645D]">
                                 {item.label}
                               </span>
@@ -222,56 +172,97 @@ const Events = () => {
                                 {item.time}
                               </span>
                             </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="mt-3 text-center font-body text-xs font-bold uppercase tracking-[0.2em] text-[#64172D]">
-                          {event.time}
-                        </p>
-                      )}
-                    </div>
 
-                    {/* Video */}
-                    <div className="relative mt-6 overflow-hidden rounded-lg border border-[#C5A15C]/50 bg-[#4B1022] p-1.5">
-                      <div className="relative aspect-16/25 overflow-hidden rounded-md">
-                        <video
-                          className="h-full w-full object-cover"
-                          muted
-                          loop
-                          autoPlay
-                          playsInline
-                          preload="metadata"
-                        >
-                          <source src={event.video} type="video/mp4" />
-                          Your browser does not support the video tag.
-                        </video>
+                            {/* Individual Ceremony Venue */}
+                            {item.venue && (
+                              <div className="">
+                                <div className="mt-3 flex items-center justify-center gap-2">
+                                  <Sparkles
+                                    size={12}
+                                    className="shrink-0 text-[#A47D38]"
+                                  />
 
-                        {/* Video overlay */}
-                        {/* <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#260B12]/25 via-transparent to-transparent" />
+                                  <span className="font-body text-[14px] tracking-wide text-[#75645D]">
+                                    {item.venue}
+                                  </span>
+                                </div>
 
-                        <div className="pointer-events-none absolute bottom-3 left-4 flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#D8B66A] shadow-[0_0_8px_#D8B66A]" />
-                          <span className="font-body text-[8px] font-semibold uppercase tracking-[0.25em] text-white">
-                            A Glimpse of the Celebration
-                          </span>
-                        </div> */}
+                                <a
+                                  href={item.mapUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="my-3 inline-flex items-center justify-center gap-1.5 font-body text-[9px] font-semibold uppercase tracking-[0.15em] text-[#A47D38] underline decoration-[#C5A15C]/50 underline-offset-4 transition-colors duration-300 hover:text-[#64172D]"
+                                >
+                                  View Location on Google Maps
+                                  <span>↗</span>
+                                </a>
+                              </div>
+                            )}
+                          </div>
+                        ))}
                       </div>
+                    ) : (
+                      <p className="mt-0 text-center font-body text-xs font-bold uppercase tracking-[0.2em] text-[#64172D]">
+                        {event.time}
+                      </p>
+                    )}
+
+                    {/* Main Event Venue */}
+                    <div className="mt-4 flex items-center justify-center gap-2 text-center">
+                      <Sparkles size={12} className="shrink-0 text-[#A47D38]" />
+
+                      <span className="font-body text-[14px] tracking-wide text-[#75645D]">
+                        {event.venue}
+                      </span>
                     </div>
+
+                    {/* Google Maps Link */}
+                    {event.mapUrl && (
+                      <a
+                        href={event.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="my-3 inline-flex items-center justify-center gap-1.5 font-body text-[9px] font-semibold uppercase tracking-[0.15em] text-[#A47D38] underline decoration-[#C5A15C]/50 underline-offset-4 transition-colors duration-300 hover:text-[#64172D]"
+                      >
+                        View Location on Google Maps
+                        <span>↗</span>
+                      </a>
+                    )}
                   </div>
 
-                  {/* Bottom decorative corners */}
-                  <div className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-[#C5A15C]/50" />
-                  <div className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-[#C5A15C]/50" />
+                  {/* Event Video */}
+                  <div className="relative mt-6 overflow-hidden rounded-lg border border-[#C5A15C]/50 bg-[#4B1022] p-1.5">
+                    <div className="relative aspect-[16/25] overflow-hidden rounded-md">
+                      <video
+                        className="h-full w-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="metadata"
+                      >
+                        <source src={event.video} type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  </div>
                 </div>
-              </article>
-            );
-          })}
+
+                {/* Bottom Decorative Corners */}
+                <div className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-[#C5A15C]/50" />
+
+                <div className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-[#C5A15C]/50" />
+              </div>
+            </article>
+          ))}
         </div>
 
-        {/* Bottom ornament */}
+        {/* Bottom Ornament */}
         <div className="mt-12 flex items-center justify-center gap-3">
           <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#C5A15C]" />
+
           <Sparkles size={13} className="text-[#D8B66A]" />
+
           <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#C5A15C]" />
         </div>
       </div>

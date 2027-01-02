@@ -66,12 +66,15 @@ const Gifts = () => {
               day means more than words can express.
             </p>
 
-            {/* Closing note */}
-            <div className="mt-9">
-              <p className="font-calligraphy text-3xl text-[#8E263E] md:text-4xl">
-                Your blessings are our treasure
-              </p>
-            </div>
+            {/* Closing Note */}
+<div className="mt-6">
+  <p className="font-body text-[15px] leading-relaxed text-[#8E263E] md:text-4xl">
+    No gifts, No cover, No flowers
+    <span className=" font-calligraphy text-3xl mt-1 block">
+      Only Blessings.
+    </span>
+  </p>
+</div>
 
             {/* Bottom ornament */}
             <div className="mt-9 flex items-center justify-center gap-3">
